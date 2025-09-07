@@ -1,0 +1,47 @@
+{
+    "games": {
+        "Nim": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "high_score": 0,
+            "total_moves": 0,
+            "avg_move_time": 0
+        },
+        "Mancala": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "high_score": 0,
+            "total_moves": 0,
+            "avg_move_time": 0
+        },
+        "Dots and Boxes": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "high_score": 0,
+            "total_moves": 0,
+            "avg_move_time": 0
+        },
+        "Connect Four": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "high_score": 0,
+            "total_moves": 0,
+            "avg_move_time": 0
+        },
+        "Battleship": {
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "high_score": 0,
+            "total_moves": 0,
+            "avg_move_time": 0
+        }
+    },
+    "player_progress": [],
+    "achievements": {},
+    "game_history": []
+}

@@ -1,0 +1,43 @@
+import networkx as nx
+import matplotlib.pyplot as plt
+
+# Her karakterin merkeziyetinin birbirinden farklı olması için ilişkiler
+relations = {
+    "Zeus": ["Hera", "Poseidon", "Athena", "Agave"],  # Zeus çok merkezi, çok fazla ilişki var
+    "Athena": ["Zeus", "Poseidon", "Agave"],  # Athena daha merkezi, Zeus'a bağlı ama Poseidon ile de ilişkisi var
+    "Agave": ["Zeus"],  # Agave, yalnızca Zeus ile bağlı, çok düşük merkeziyet
+    "Poseidon": ["Zeus", "Hera"],  # Poseidon, Zeus ve Hera ile bağlı, ancak daha az merkeziyet
+    "Hera": ["Zeus", "Poseidon"]  # Hera, Zeus ve Poseidon ile bağlı, düşük merkeziyet
+}
+
+# Ağ oluşturma
+G = nx.Graph()
+
+# Ağda düğüm ve kenar ekleme
+for node, related_nodes in relations.items():
+    G.add_node(node)
+    for related_node in related_nodes:
+        G.add_edge(node, related_node)
+
+# Merkeziyet ölçüleri hesaplama (Degree Centrality)
+centrality = nx.degree_centrality(G)
+
+# Derece merkeziyeti sıralama
+sorted_centrality = dict(sorted(centrality.items(), key=lambda item: item[1], reverse=True))
+
+# Merkeziyet ölçülerini görselleştirme
+plt.figure(figsize=(8, 6))
+plt.bar(sorted_centrality.keys(), sorted_centrality.values(), color='skyblue')
+plt.ylabel("Derece Merkeziyeti (Degree Centrality)")
+plt.title("Agave, Hera, Zeus, Poseidon ve Athena Arasındaki Merkeziyet Ölçüleri Dağılımı")
+plt.xticks(rotation=90)
+plt.tight_layout()
+plt.show()
+
+# Ağ görselleştirmesi (merkeziyet ölçüsüne göre düğüm boyutlarını ayarlama)
+node_sizes = [centrality[node] * 2000 for node in G.nodes()]
+plt.figure(figsize=(12, 8))
+pos = nx.spring_layout(G, k=0.4)  # Düğümlerin yerleşimi
+nx.draw(G, pos, with_labels=True, node_size=node_sizes, node_color="lightcoral", font_size=10, font_weight="bold")
+plt.title("Merkeziyet Ölçülerine Göre Ağ Görselleştirmesi")
+plt.show()
